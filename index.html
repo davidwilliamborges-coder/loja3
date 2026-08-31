@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏪 FireStore - Arsenal de Precisão e Blindados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0a0f18;
+            color: #e0e6f0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(145deg, #151f2e, #0a111c);
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a3a4f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f5a623;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cart-btn {
+            background: #1f2d3f;
+            border: none;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #33455c;
+        }
+
+        .cart-btn:hover {
+            background: #2f4057;
+            transform: scale(1.02);
+        }
+
+        .cart-badge {
+            background: #f5a623;
+            color: #0a0f18;
+            border-radius: 50%;
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #151f2e;
+            padding: 6px 16px 6px 10px;
+            border-radius: 40px;
+            border: 1px solid #2a3a4f;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #f5a623, #d48c1a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0a0f18;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .main {
+            padding: 24px 32px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: #111b28;
+            padding: 4px;
+            border-radius: 60px;
+            border: 1px solid #1f2d3f;
+            width: fit-content;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #8a9bb0;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: #f5a623;
+            color: #0a0f18;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* STATS */
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            background: #111b28;
+            padding: 12px 24px;
+            border-radius: 60px;
+            border: 1px solid #1f2d3f;
+        }
+
+        .stats-bar .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #8a9bb0;
+        }
+
+        .stats-bar .stat strong {
+            color: #f5a623;
+            font-weight: 700;
+        }
+
+        .stats-bar .stat .exercito {
+            color: #4caf50;
+        }
+
+        .stats-bar .stat .cartel {
+            color: #ff6b6b;
+        }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+            background: #111b28;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: 1px solid #1f2d3f;
+            align-items: center;
+        }
+
+        .filters .filter-label {
+            font-weight: 600;
+            color: #8a9bb0;
+            margin-right: 4px;
+            font-size: 0.8rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #1f2d3f;
+            color: #b0c0d0;
+            padding: 4px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: #1f2d3f;
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background: #f5a623;
+            border-color: #f5a623;
+            color: #0a0f18;
+            font-weight: 700;
+        }
+
+        .search-box {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-box input {
+            background: #0a111c;
+            border: 1px solid #1f2d3f;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: #fff;
+            font-size: 0.8rem;
+            outline: none;
+            width: 160px;
+            transition: 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #f5a623;
+            box-shadow: 0 0 20px #f5a62322;
+        }
+
+        .search-box button {
+            background: #f5a623;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #0a0f18;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .search-box button:hover {
+            filter: brightness(1.1);
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #151f2e, #0e1724);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #1f2d3f;
+            transition: 0.3s;
+            cursor: default;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #f5a62366;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .product-img {
+            height: 100px;
+            background: #0a111c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            border-bottom: 1px solid #1a2636;
+            position: relative;
+        }
+
+        .product-img .badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: #f5a623;
+            color: #0a0f18;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+        }
+
+        .product-img .badge.special {
+            background: #ff6b6b;
+            color: #fff;
+        }
+
+        .product-img .badge.rare {
+            background: #6c5ce7;
+            color: #fff;
+        }
+
+        .product-img .badge.precision {
+            background: #00b894;
+            color: #fff;
+        }
+
+        .product-img .badge.armored {
+            background: #fdcb6e;
+            color: #0a0f18;
+        }
+
+        .product-info {
+            padding: 8px 10px 10px;
+        }
+
+        .product-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .product-category {
+            font-size: 0.55rem;
+            color: #8a9bb0;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f5a623;
+            margin: 3px 0 4px;
+        }
+
+        .product-price small {
+            font-size: 0.65rem;
+            color: #5a6a7a;
+            font-weight: 400;
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+
+        .product-stock {
+            font-size: 0.6rem;
+            color: #4caf50;
+            margin-bottom: 4px;
+        }
+
+        .product-stock.low {
+            color: #ff6b6b;
+        }
+
+        .product-stock.out {
+            color: #5a6a7a;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin: 3px 0 5px;
+            background: #0a111c;
+            padding: 2px 4px;
+            border-radius: 40px;
+            border: 1px solid #1f2d3f;
+            width: fit-content;
+        }
+
+        .quantity-control button {
+            background: transparent;
+            border: none;
+            color: #b0c0d0;
+            font-size: 0.9rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-control button:hover {
+            background: #1f2d3f;
+            color: #f5a623;
+        }
+
+        .quantity-control .qty-value {
+            min-width: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 6px;
+            border: none;
+            border-radius: 40px;
+            background: #f5a623;
+            color: #0a0f18;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-to-cart:hover {
+            filter: brightness(1.1);
+            transform: scale(0.98);
+        }
+
+        .add-to-cart.in-cart {
+            background: #1f2d3f;
+            color: #8a9bb0;
+        }
+
+        .add-to-cart:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.6rem;
+            color: #ffd966;
+            margin-bottom: 2px;
+        }
+
+        .product-rating span {
+            color: #5a6a7a;
+            margin-left: 4px;
+        }
+
+        /* TEAM STOCK */
+        .team-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .team-card {
+            background: #111b28;
+            border-radius: 20px;
+            border: 1px solid #1f2d3f;
+            overflow: hidden;
+        }
+
+        .team-card .team-header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f2d3f;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .team-card .team-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .team-card .team-header .team-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .team-card .team-body {
+            padding: 10px 12px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .team-card .team-body .team-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 6px;
+            border-bottom: 1px solid #1a2636;
+            font-size: 0.8rem;
+        }
+
+        .team-card .team-body .team-item .item-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .team-card .team-body .team-item .item-input {
+            background: #0a111c;
+            border: 1px solid #1f2d3f;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 20px;
+            width: 50px;
+            font-size: 0.75rem;
+            outline: none;
+            text-align: center;
+        }
+
+        .team-card .team-body .team-item .item-input:focus {
+            border-color: #f5a623;
+            box-shadow: 0 0 15px #f5a62333;
+        }
+
+        .team-card.exercito .team-header {
+            border-left: 4px solid #4caf50;
+        }
+
+        .team-card.cartel .team-header {
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .btn-primary {
+            background: #f5a623;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #0a0f18;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: scale(0.97);
+        }
+
+        .btn-reset {
+            background: #ff6b6b;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #0a0f18;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+
+        .btn-reset:hover {
+            filter: brightness(1.1);
+            transform: scale(0.97);
+        }
+
+        .btn-reset.green {
+            background: #4caf50;
+        }
+
+        .btn-small {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+        }
+
+        /* MOVEMENTS */
+        .table-container {
+            background: #111b28;
+            border-radius: 20px;
+            border: 1px solid #1f2d3f;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .table-container .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background: #0e1724;
+            border-bottom: 1px solid #1f2d3f;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .table-container .table-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .movement-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 14px;
+            border-bottom: 1px solid #1a2636;
+            font-size: 0.8rem;
+        }
+
+        .movement-item .mov-type {
+            font-weight: 600;
+        }
+
+        .movement-item .mov-type.entrada {
+            color: #4caf50;
+        }
+
+        .movement-item .mov-type.saida {
+            color: #ff6b6b;
+        }
+
+        .movement-item .mov-time {
+            color: #5a6a7a;
+            font-size: 0.7rem;
+        }
+
+        .movement-item .mov-team {
+            padding: 1px 8px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .movement-item .mov-team.exercito {
+            background: #4caf5033;
+            color: #4caf50;
+        }
+
+        .movement-item .mov-team.cartel {
+            background: #ff6b6b33;
+            color: #ff6b6b;
+        }
+
+        .table-movements {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.65rem;
+        }
+
+        .stock-badge.green {
+            background: #4caf5033;
+            color: #4caf50;
+        }
+
+        .stock-badge.yellow {
+            background: #f5a62333;
+            color: #f5a623;
+        }
+
+        .stock-badge.red {
+            background: #ff6b6b33;
+            color: #ff6b6b;
+        }
+
+        /* CART */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -440px;
+            width: 420px;
+            height: 100vh;
+            background: #0e1724;
+            border-left: 1px solid #1f2d3f;
+            transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 200;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #1f2d3f;
+        }
+
+        .cart-header h2 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            color: #8a9bb0;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cart-close:hover {
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0a111c;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid #1a2636;
+        }
+
+        .cart-item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-detail {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #8a9bb0;
+        }
+
+        .cart-item-price {
+            color: #f5a623;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0 6px;
+            transition: 0.2s;
+        }
+
+        .cart-item-remove:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-footer {
+            border-top: 1px solid #1f2d3f;
+            padding-top: 14px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cart-total .total-value {
+            color: #f5a623;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(145deg, #f5a623, #d48c1a);
+            color: #0a0f18;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .checkout-btn:hover {
+            filter: brightness(1.1);
+            transform: scale(0.98);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #5a6a7a;
+            padding: 40px 0;
+            font-size: 1rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #151f2e;
+            padding: 12px 30px;
+            border-radius: 60px;
+            border: 1px solid #f5a62355;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 300;
+            pointer-events: none;
+            font-size: 0.95rem;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast strong {
+            color: #f5a623;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 900px) {
+            .team-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .main {
+                padding: 16px;
+            }
+
+            .filters {
+                border-radius: 20px;
+                padding: 10px 14px;
+                gap: 4px;
+            }
+
+            .search-box {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 10px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .stats-bar {
+                border-radius: 20px;
+                padding: 10px 16px;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+
+            .tabs {
+                width: 100%;
+                overflow-x: auto;
+                border-radius: 20px;
+                flex-wrap: nowrap;
+            }
+
+            .tab-btn {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+                white-space: nowrap;
+            }
+
+            .team-card .team-body {
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .product-img {
+                height: 75px;
+                font-size: 1.8rem;
+            }
+
+            .product-info {
+                padding: 6px 8px;
+            }
+
+            .product-price {
+                font-size: 0.85rem;
+            }
+
+            .quantity-control button {
+                width: 16px;
+                height: 16px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">🏪 <span>Fire</span>Store</div>
+        <div class="header-actions">
+            <div class="user-profile">
+                <div class="avatar">F</div>
+                <span class="user-name">FireMaster</span>
+            </div>
+            <button class="cart-btn" id="cartToggle">
+                🛒 Carrinho
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- STATS -->
+        <div class="stats-bar">
+            <div class="stat">📦 <strong id="totalProducts">0</strong> produtos</div>
+            <div class="stat">🏷️ <strong id="totalCategories">0</strong> categorias</div>
+            <div class="stat">⭐ <strong id="avgRating">0.0</strong> avaliação média</div>
+            <div class="stat">🛒 <strong id="cartItemsCount">0</strong> itens</div>
+            <div class="stat">📊 <strong id="totalMovements">0</strong> movimentações</div>
+            <div class="stat">🟢 Exército: <strong class="exercito" id="exercitoStock">0</strong></div>
+            <div class="stat">🔴 Cartel: <strong class="cartel" id="cartelStock">0</strong></div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="loja">🛍️ Loja</button>
+            <button class="tab-btn" data-tab="times">🏴 Times</button>
+            <button class="tab-btn" data-tab="movimentacoes">📋 Movimentações</button>
+        </div>
+
+        <!-- TAB: LOJA -->
+        <div class="tab-content active" id="tab-loja">
+            <div class="filters">
+                <span class="filter-label">📂 Categorias:</span>
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="armas">🔫 Armas</button>
+                <button class="filter-btn" data-filter="precisao">🎯 Precisão</button>
+                <button class="filter-btn" data-filter="skins">🎨 Skins</button>
+                <button class="filter-btn" data-filter="acessorios">🎒 Acessórios</button>
+                <button class="filter-btn" data-filter="consumiveis">💊 Consumíveis</button>
+                <button class="filter-btn" data-filter="armaduras">🛡️ Armaduras</button>
+                <button class="filter-btn" data-filter="veiculos">🚗 Veículos</button>
+                <button class="filter-btn" data-filter="blindados">🛡️ Blindados</button>
+                <button class="filter-btn" data-filter="mochilas">🎒 Mochilas</button>
+                <button class="filter-btn" data-filter="municao">📦 Munição</button>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar...">
+                    <button id="searchBtn">🔍</button>
+                </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <!-- TAB: TIMES -->
+        <div class="tab-content" id="tab-times">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+                <button class="btn-primary" id="applyTeamStockBtn">✅ Aplicar Alterações</button>
+                <button class="btn-reset" id="resetTeamStockBtn">🔄 Reiniciar Estoques</button>
+            </div>
+            <div class="team-container">
+                <div class="team-card exercito">
+                    <div class="team-header">
+                        <h3>🟢 <span style="color:#4caf50;">Exército</span></h3>
+                        <div class="team-actions">
+                            <button class="btn-primary btn-small" onclick="fillTeamStock('exercito', 10)">+10</button>
+                            <button class="btn-reset btn-small" onclick="fillTeamStock('exercito', 0)">Zerar</button>
+                        </div>
+                    </div>
+                    <div class="team-body" id="exercitoStockList"></div>
+                </div>
+                <div class="team-card cartel">
+                    <div class="team-header">
+                        <h3>🔴 <span style="color:#ff6b6b;">Cartel</span></h3>
+                        <div class="team-actions">
+                            <button class="btn-primary btn-small" onclick="fillTeamStock('cartel', 10)">+10</button>
+                            <button class="btn-reset btn-small" onclick="fillTeamStock('cartel', 0)">Zerar</button>
+                        </div>
+                    </div>
+                    <div class="team-body" id="cartelStockList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: MOVIMENTAÇÕES -->
+        <div class="tab-content" id="tab-movimentacoes">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>📋 Histórico de Movimentações</h3>
+                    <div class="actions">
+                        <button class="btn-reset green" id="clearMovementsBtn">🗑️ Limpar Histórico</button>
+                    </div>
+                </div>
+                <div id="movementsList" class="table-movements">
+                    <div style="padding: 20px; text-align: center; color: #5a6a7a;">Nenhuma movimentação registrada
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CART SIDEBAR -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Carrinho</h2>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Seu carrinho está vazio</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span class="total-value" id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">✅ Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // --- EXPANDED PRODUCT DATABASE with PRECISION & BLINDADOS ---
+        const initialProducts = [
+            // ARMAS - NOVAS ARMAS DE PRECISÃO
+            { id: 1, name: "AK-47 Vermelha", category: "armas", price: 149.90, rating: 4.8, emoji: "🔫", badge: "Novo", stock: 12 },
+            { id: 2, name: "M4A1-S Lendária", category: "armas", price: 229.90, rating: 4.9, emoji: "🔫", badge: "Lendário", stock: 8 },
+            { id: 3, name: "Pistola .50 AE", category: "armas", price: 79.90, rating: 4.3, emoji: "🔫", stock: 20 },
+            { id: 4, name: "AWP Sniper", category: "precisao", price: 349.90, rating: 4.9, emoji: "🎯", badge: "Precisão", stock: 5 },
+            { id: 5, name: "MP5 Submachine", category: "armas", price: 119.90, rating: 4.5, emoji: "🔫", stock: 15 },
+            { id: 6, name: "Shotgun Tática", category: "armas", price: 189.90, rating: 4.2, emoji: "💥", stock: 10 },
+            { id: 7, name: "Fuzil de Precisão .308", category: "precisao", price: 279.90, rating: 4.7, emoji: "🎯", badge: "Precisão", stock: 7 },
+            { id: 8, name: "Revolver Magnum", category: "armas", price: 99.90, rating: 4.1, emoji: "🔫", stock: 18 },
+            // NOVAS ARMAS DE PRECISÃO
+            { id: 42, name: "Barrett M82 .50", category: "precisao", price: 899.90, rating: 4.9, emoji: "🎯", badge: "Precisão", stock: 3 },
+            { id: 43, name: "Sniper Tática L115A3", category: "precisao", price: 649.90, rating: 4.8, emoji: "🎯", badge: "Precisão", stock: 4 },
+            { id: 44, name: "DMR MK14 EBR", category: "precisao", price: 459.90, rating: 4.6, emoji: "🎯", badge: "Precisão", stock: 6 },
+            { id: 45, name: "Arco Composto Tático", category: "precisao", price: 199.90, rating: 4.4, emoji: "🏹", badge: "Precisão", stock: 10 },
+            { id: 46, name: "Rifle de Precisão SV-98", category: "precisao", price: 389.90, rating: 4.7, emoji: "🎯", badge: "Precisão", stock: 8 },
+            { id: 47, name: "M110 Semi-Automática", category: "precisao", price: 529.90, rating: 4.8, emoji: "🎯", badge: "Precisão", stock: 5 },
+
+            // SKINS
+            { id: 9, name: "Soul Skin - Phoenix", category: "skins", price: 89.90, rating: 4.9, emoji: "🔥", badge: "Popular", stock: 25 },
+            { id: 10, name: "Skin Nebula", category: "skins", price: 129.90, rating: 4.7, emoji: "🌌", stock: 14 },
+            { id: 11, name: "Skin Cyberpunk", category: "skins", price: 159.90, rating: 4.8, emoji: "🤖", badge: "Exclusivo", stock: 9 },
+            { id: 12, name: "Skin Dragão Dourado", category: "skins", price: 199.90, rating: 4.9, emoji: "🐉", badge: "Lendário", stock: 6 },
+            { id: 13, name: "Skin Espacial", category: "skins", price: 79.90, rating: 4.4, emoji: "🚀", stock: 20 },
+            { id: 14, name: "Skin Samurai", category: "skins", price: 149.90, rating: 4.6, emoji: "⚔️", stock: 11 },
+
+            // ACESSÓRIOS
+            { id: 15, name: "Kit Tático Elite", category: "acessorios", price: 59.90, rating: 4.5, emoji: "🎒", stock: 30 },
+            { id: 16, name: "Mochila Tática", category: "acessorios", price: 39.90, rating: 4.0, emoji: "🎒", stock: 40 },
+            { id: 17, name: "Kit de Sobrevivência", category: "acessorios", price: 49.90, rating: 4.4, emoji: "🧰", stock: 22 },
+            { id: 18, name: "Luvas Táticas", category: "acessorios", price: 29.90, rating: 4.2, emoji: "🧤", stock: 35 },
+            { id: 19, name: "Capacete Nível 3", category: "acessorios", price: 89.90, rating: 4.6, emoji: "⛑️", stock: 16 },
+            { id: 20, name: "Cinto de Utilidades", category: "acessorios", price: 34.90, rating: 4.1, emoji: "🔧", stock: 28 },
+            // NOVOS ACESSÓRIOS DE PRECISÃO
+            { id: 48, name: "Mira Telescópica 8x", category: "acessorios", price: 149.90, rating: 4.7, emoji: "🔭", badge: "Precisão", stock: 12 },
+            { id: 49, name: "Bipé Tático", category: "acessorios", price: 79.90, rating: 4.3, emoji: "🔱", stock: 18 },
+            { id: 50, name: "Silenciador Avançado", category: "acessorios", price: 129.90, rating: 4.5, emoji: "🔇", stock: 10 },
+            { id: 51, name: "Laser de Precisão", category: "acessorios", price: 89.90, rating: 4.4, emoji: "🔴", stock: 15 },
+
+            // CONSUMÍVEIS
+            { id: 21, name: "Medkit Plus", category: "consumiveis", price: 19.90, rating: 4.2, emoji: "💊", stock: 60 },
+            { id: 22, name: "Energético Turbo", category: "consumiveis", price: 14.90, rating: 4.1, emoji: "⚡", stock: 55 },
+            { id: 23, name: "Granada de Fumaça", category: "consumiveis", price: 9.90, rating: 3.8, emoji: "💨", stock: 45 },
+            { id: 24, name: "Kit Médico Avançado", category: "consumiveis", price: 39.90, rating: 4.5, emoji: "🏥", stock: 25 },
+            { id: 25, name: "Adrenalina", category: "consumiveis", price: 24.90, rating: 4.3, emoji: "💉", stock: 32 },
+
+            // ARMADURAS
+            { id: 26, name: "Colete Leve", category: "armaduras", price: 69.90, rating: 4.3, emoji: "🛡️", stock: 20 },
+            { id: 27, name: "Colete Pesado", category: "armaduras", price: 129.90, rating: 4.7, emoji: "🛡️", badge: "Especial", stock: 12 },
+            { id: 28, name: "Armadura Tática", category: "armaduras", price: 199.90, rating: 4.8, emoji: "🛡️", badge: "Lendário", stock: 8 },
+            { id: 29, name: "Capa Anti-balas", category: "armaduras", price: 89.90, rating: 4.4, emoji: "🛡️", stock: 15 },
+
+            // VEÍCULOS
+            { id: 30, name: "Moto Off-road", category: "veiculos", price: 249.90, rating: 4.5, emoji: "🏍️", stock: 10 },
+            { id: 31, name: "Carro Blindado", category: "blindados", price: 499.90, rating: 4.8, emoji: "🚗", badge: "Blindado", stock: 5 },
+            { id: 32, name: "Helicóptero Leve", category: "veiculos", price: 799.90, rating: 4.9, emoji: "🚁", badge: "Lendário", stock: 3 },
+            { id: 33, name: "Jet Ski", category: "veiculos", price: 189.90, rating: 4.2, emoji: "🛥️", stock: 8 },
+            // NOVOS VEÍCULOS BLINDADOS
+            { id: 52, name: "Tanque Leve M1", category: "blindados", price: 1499.90, rating: 4.9, emoji: "💪", badge: "Blindado", stock: 2 },
+            { id: 53, name: "Viatura Blindada BTR", category: "blindados", price: 899.90, rating: 4.7, emoji: "🚛", badge: "Blindado", stock: 4 },
+            { id: 54, name: "Humvee Blindado", category: "blindados", price: 649.90, rating: 4.6, emoji: "🚙", badge: "Blindado", stock: 6 },
+            { id: 55, name: "APC Transporte", category: "blindados", price: 1199.90, rating: 4.8, emoji: "🚌", badge: "Blindado", stock: 3 },
+            { id: 56, name: "Blindado Leve", category: "blindados", price: 399.90, rating: 4.4, emoji: "🚐", badge: "Blindado", stock: 8 },
+
+            // MOCHILAS
+            { id: 34, name: "Mochila Grande", category: "mochilas", price: 79.90, rating: 4.6, emoji: "🎒", stock: 18 },
+            { id: 35, name: "Mochila Militar", category: "mochilas", price: 119.90, rating: 4.8, emoji: "🎒", badge: "Popular", stock: 14 },
+            { id: 36, name: "Mochila de Camping", category: "mochilas", price: 59.90, rating: 4.3, emoji: "🎒", stock: 22 },
+
+            // MUNIÇÃO
+            { id: 37, name: "Pacote Munição 5.56", category: "municao", price: 29.90, rating: 4.2, emoji: "📦", stock: 50 },
+            { id: 38, name: "Pacote Munição .50", category: "municao", price: 39.90, rating: 4.4, emoji: "📦", stock: 40 },
+            { id: 39, name: "Pacote Munição 9mm", category: "municao", price: 19.90, rating: 4.0, emoji: "📦", stock: 60 },
+            { id: 40, name: "Caixa de Munição 12g", category: "municao", price: 49.90, rating: 4.3, emoji: "📦", stock: 30 },
+            { id: 41, name: "Kit Recarga Sniper", category: "municao", price: 59.90, rating: 4.6, emoji: "📦", badge: "Especial", stock: 20 },
+            // MUNIÇÃO DE PRECISÃO
+            { id: 57, name: "Munição .308 Match", category: "municao", price: 49.90, rating: 4.5, emoji: "📦", badge: "Precisão", stock: 25 },
+            { id: 58, name: "Munição .50 BMG", category: "municao", price: 79.90, rating: 4.8, emoji: "📦", badge: "Precisão", stock: 15 },
+            { id: 59, name: "Munição 7.62x51", category: "municao", price: 34.90, rating: 4.4, emoji: "📦", stock: 35 },
+        ];
+
+        // --- STATE ---
+        let products = JSON.parse(JSON.stringify(initialProducts));
+        let cart = [];
+        let currentFilter = 'all';
+        let searchTerm = '';
+        let movements = [];
+        let teamStock = {};
+        products.forEach(p => { teamStock[p.id] = { exercito: 0, cartel: 0 }; });
+
+        // --- DOM REFS ---
+        const grid = document.getElementById('productGrid');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const cartItemsCountStat = document.getElementById('cartItemsCount');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.getElementById('overlay');
+        const cartToggle = document.getElementById('cartToggle');
+        const cartClose = document.getElementById('cartClose');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const toast = document.getElementById('toast');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const totalProductsSpan = document.getElementById('totalProducts');
+        const totalCategoriesSpan = document.getElementById('totalCategories');
+        const avgRatingSpan = document.getElementById('avgRating');
+        const totalMovementsSpan = document.getElementById('totalMovements');
+        const movementsList = document.getElementById('movementsList');
+        const exercitoStockSpan = document.getElementById('exercitoStock');
+        const cartelStockSpan = document.getElementById('cartelStock');
+        const exercitoStockList = document.getElementById('exercitoStockList');
+        const cartelStockList = document.getElementById('cartelStockList');
+        const applyTeamStockBtn = document.getElementById('applyTeamStockBtn');
+        const resetTeamStockBtn = document.getElementById('resetTeamStockBtn');
+        const clearMovementsBtn = document.getElementById('clearMovementsBtn');
+
+        // --- TOAST ---
+        let toastTimeout;
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // --- MOVEMENTS ---
+        function addMovement(productId, team, type, quantity, description = '') {
+            const product = products.find(p => p.id === productId);
+            movements.push({
+                id: Date.now(),
+                productId,
+                productName: product ? product.name : 'Desconhecido',
+                team: team,
+                type: type,
+                quantity: quantity,
+                description: description,
+                time: new Date().toLocaleString()
+            });
+            if (movements.length > 300) movements = movements.slice(-300);
+            totalMovementsSpan.textContent = movements.length;
+            renderMovements();
+        }
+
+        function renderMovements() {
+            if (movements.length === 0) {
+                movementsList.innerHTML = `<div style="padding:20px;text-align:center;color:#5a6a7a;">Nenhuma movimentação registrada</div>`;
+                return;
+            }
+            movementsList.innerHTML = movements.slice().reverse().map(m => `
+                <div class="movement-item">
+                    <span>
+                        <span class="mov-type ${m.type}">${m.type === 'entrada' ? '🟢' : '🔴'} ${m.type.toUpperCase()}</span>
+                        <span class="mov-team ${m.team}">${m.team === 'exercito' ? '🟢 Exército' : '🔴 Cartel'}</span>
+                        <strong>${m.productName}</strong>
+                        ${m.quantity > 0 ? `(${m.quantity}x)` : ''}
+                        ${m.description ? `- ${m.description}` : ''}
+                    </span>
+                    <span class="mov-time">${m.time}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- RENDER PRODUCTS ---
+        function renderProducts() {
+            const filtered = products.filter(p => {
+                const matchCategory = currentFilter === 'all' || p.category === currentFilter;
+                const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    p.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    p.emoji.includes(searchTerm);
+                return matchCategory && matchSearch;
+            });
+
+            totalProductsSpan.textContent = products.length;
+            const categories = new Set(products.map(p => p.category));
+            totalCategoriesSpan.textContent = categories.size;
+            const avg = products.reduce((s, p) => s + p.rating, 0) / products.length;
+            avgRatingSpan.textContent = avg.toFixed(1);
+            const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartItemsCountStat.textContent = totalCartItems;
+
+            let totalExercito = 0, totalCartel = 0;
+            Object.keys(teamStock).forEach(id => {
+                totalExercito += teamStock[id].exercito || 0;
+                totalCartel += teamStock[id].cartel || 0;
+            });
+            exercitoStockSpan.textContent = totalExercito;
+            cartelStockSpan.textContent = totalCartel;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#5a6a7a;">
+                    <div style="font-size:3rem;margin-bottom:12px;">🔍</div>
+                    <h3>Nenhum equipamento encontrado</h3>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const cartItem = cart.find(item => item.id === p.id);
+                const inCart = !!cartItem;
+                const qtyInCart = cartItem ? cartItem.quantity : 0;
+                const stockClass = p.stock < 5 ? 'low' : '';
+                const outOfStock = p.stock === 0;
+                const badgeClass = p.badge === 'Precisão' ? 'precision' :
+                    p.badge === 'Blindado' ? 'armored' :
+                        p.badge === 'Lendário' || p.badge === 'Especial' ? 'special' : '';
+
+                return `
+                    <div class="product-card" data-id="${p.id}">
+                        <div class="product-img">
+                            ${p.emoji}
+                            ${p.badge ? `<span class="badge ${badgeClass}">${p.badge}</span>` : ''}
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">${p.name}</div>
+                            <div class="product-category">${p.category}</div>
+                            <div class="product-rating">
+                                ${'★'.repeat(Math.floor(p.rating))}${p.rating % 1 >= 0.5 ? '½' : ''}
+                                <span>(${p.rating})</span>
+                            </div>
+                            <div class="product-stock ${stockClass} ${outOfStock ? 'out' : ''}">
+                                ${outOfStock ? '❌ Esgotado' : `📦 ${p.stock} em estoque`}
+                            </div>
+                            <div class="product-price">
+                                R$ ${p.price.toFixed(2)}
+                                ${p.price > 300 ? `<small>R$ ${(p.price * 0.85).toFixed(2)}</small>` : ''}
+                            </div>
+                            ${!outOfStock ? `
+                                <div class="quantity-control">
+                                    <button class="qty-dec" data-id="${p.id}">−</button>
+                                    <span class="qty-value" data-id="${p.id}">${inCart ? qtyInCart : 1}</span>
+                                    <button class="qty-inc" data-id="${p.id}">+</button>
+                                </div>
+                            ` : ''}
+                            <button class="add-to-cart ${inCart ? 'in-cart' : ''}" data-id="${p.id}" ${outOfStock ? 'disabled' : ''}>
+                                ${outOfStock ? '❌ Esgotado' : inCart ? `✅ ${qtyInCart} no carrinho` : '🛒 Adicionar'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.qty-inc').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    const product = products.find(p => p.id === id);
+                    if (!product) return;
+                    const qtySpan = document.querySelector(`.qty-value[data-id="${id}"]`);
+                    let current = parseInt(qtySpan.textContent);
+                    const cartItem = cart.find(item => item.id === id);
+                    const inCartQty = cartItem ? cartItem.quantity : 0;
+                    const maxAllowed = product.stock - inCartQty;
+                    if (current < maxAllowed && current < product.stock) {
+                        current++;
+                        qtySpan.textContent = current;
+                    } else {
+                        showToast(`⚠️ Estoque máximo disponível: ${product.stock - inCartQty}`);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.qty-dec').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    const qtySpan = document.querySelector(`.qty-value[data-id="${id}"]`);
+                    let current = parseInt(qtySpan.textContent);
+                    if (current > 1) { current--; qtySpan.textContent = current; }
+                });
+            });
+
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    const product = products.find(p => p.id === id);
+                    if (!product || product.stock === 0) return;
+                    const qtySpan = document.querySelector(`.qty-value[data-id="${id}"]`);
+                    let qty = qtySpan ? parseInt(qtySpan.textContent) : 1;
+                    if (qty <= 0) qty = 1;
+                    const existing = cart.find(item => item.id === id);
+                    const inCartQty = existing ? existing.quantity : 0;
+                    if (inCartQty + qty > product.stock) {
+                        showToast(`⚠️ Estoque insuficiente! Disponível: ${product.stock - inCartQty}`);
+                        return;
+                    }
+                    if (existing) {
+                        existing.quantity += qty;
+                    } else {
+                        cart.push({ id: product.id, name: product.name, price: product.price, emoji: product.emoji, quantity: qty });
+                    }
+                    updateCartUI();
+                    showToast(`✅ ${qty}x "${product.name}" adicionado!`);
+                    renderProducts();
+                });
+            });
+        }
+
+        // --- CART ---
+        function removeFromCart(id) {
+            const item = cart.find(p => p.id === id);
+            cart = cart.filter(p => p.id !== id);
+            updateCartUI();
+            showToast(`🗑️ "${item?.name || 'Item'}" removido`);
+            renderProducts();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartItemsCountStat.textContent = totalItems;
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<div class="cart-empty">🛒 Seu carrinho está vazio</div>`;
+            } else {
+                cartItems.innerHTML = cart.map(item => {
+                    const subtotal = item.price * item.quantity;
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <span class="cart-item-name">${item.emoji} ${item.name}</span>
+                                <div class="cart-item-detail">
+                                    <span>${item.quantity}x</span>
+                                    <span>R$ ${item.price.toFixed(2)}</span>
+                                    <span style="color:#f5a623;">R$ ${subtotal.toFixed(2)}</span>
+                                </div>
+                            </div>
+                            <button class="cart-item-remove" data-id="${item.id}">✕</button>
+                        </div>
+                    `;
+                }).join('');
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', () => { removeFromCart(parseInt(btn.dataset.id)); });
+                });
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `R$ ${total.toFixed(2)}`;
+            checkoutBtn.disabled = cart.length === 0;
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.id);
+                if (product) {
+                    const oldStock = product.stock;
+                    product.stock = Math.max(0, product.stock - item.quantity);
+                    const change = oldStock - product.stock;
+                    if (change > 0) addMovement(item.id, 'exercito', 'saida', change, `Venda: ${item.quantity}x`);
+                }
+            });
+            showToast(`🎉 Compra finalizada! ${totalItems} itens • Total: R$ ${total.toFixed(2)}`);
+            cart = [];
+            updateCartUI();
+            renderProducts();
+            renderTeamStock();
+            closeCart();
+        }
+
+        // --- TEAM STOCK ---
+        function renderTeamStock() {
+            exercitoStockList.innerHTML = products.map(p => {
+                const qty = teamStock[p.id]?.exercito || 0;
+                return `<div class="team-item">
+                    <span class="item-info">${p.emoji} ${p.name}</span>
+                    <input type="number" class="item-input team-input" data-id="${p.id}" data-team="exercito" min="0" value="${qty}" style="width:50px;">
+                </div>`;
+            }).join('');
+
+            cartelStockList.innerHTML = products.map(p => {
+                const qty = teamStock[p.id]?.cartel || 0;
+                return `<div class="team-item">
+                    <span class="item-info">${p.emoji} ${p.name}</span>
+                    <input type="number" class="item-input team-input" data-id="${p.id}" data-team="cartel" min="0" value="${qty}" style="width:50px;">
+                </div>`;
+            }).join('');
+
+            let totalExercito = 0, totalCartel = 0;
+            Object.keys(teamStock).forEach(id => {
+                totalExercito += teamStock[id].exercito || 0;
+                totalCartel += teamStock[id].cartel || 0;
+            });
+            exercitoStockSpan.textContent = totalExercito;
+            cartelStockSpan.textContent = totalCartel;
+
+            document.querySelectorAll('.team-input').forEach(input => {
+                input.addEventListener('input', () => {
+                    const id = parseInt(input.dataset.id);
+                    const team = input.dataset.team;
+                    const val = parseInt(input.value) || 0;
+                    if (!teamStock[id]) teamStock[id] = { exercito: 0, cartel: 0 };
+                    teamStock[id][team] = val;
+                    let totalExercito = 0, totalCartel = 0;
+                    Object.keys(teamStock).forEach(id => {
+                        totalExercito += teamStock[id].exercito || 0;
+                        totalCartel += teamStock[id].cartel || 0;
+                    });
+                    exercitoStockSpan.textContent = totalExercito;
+                    cartelStockSpan.textContent = totalCartel;
+                });
+            });
+        }
+
+        function applyTeamStockChanges() {
+            let hasChanges = false;
+            Object.keys(teamStock).forEach(id => {
+                const product = products.find(p => p.id === parseInt(id));
+                if (!product) return;
+                const exercitoQty = teamStock[id].exercito || 0;
+                const cartelQty = teamStock[id].cartel || 0;
+                if (exercitoQty > 0) {
+                    addMovement(parseInt(id), 'exercito', 'entrada', exercitoQty, 'Estoque Exército');
+                    hasChanges = true;
+                }
+                if (cartelQty > 0) {
+                    addMovement(parseInt(id), 'cartel', 'entrada', cartelQty, 'Estoque Cartel');
+                    hasChanges = true;
+                }
+            });
+            if (hasChanges) {
+                showToast('✅ Estoques dos times atualizados!');
+                renderMovements();
+                renderTeamStock();
+            } else {
+                showToast('ℹ️ Nenhuma alteração para aplicar');
+            }
+        }
+
+        function fillTeamStock(team, value) {
+            products.forEach(p => {
+                if (!teamStock[p.id]) teamStock[p.id] = { exercito: 0, cartel: 0 };
+                teamStock[p.id][team] = value;
+            });
+            renderTeamStock();
+            showToast(`✅ ${team === 'exercito' ? 'Exército' : 'Cartel'} ajustado para ${value} em todos`);
+        }
+
+        function resetTeamStock() {
+            if (!confirm('⚠️ Zerar todos os estoques dos times?')) return;
+            products.forEach(p => { teamStock[p.id] = { exercito: 0, cartel: 0 }; });
+            renderTeamStock();
+            showToast('🔄 Estoques dos times zerados!');
+        }
+
+        // --- CLEAR MOVEMENTS ---
+        function clearMovements() {
+            if (!confirm('🗑️ Limpar histórico?')) return;
+            movements = [];
+            totalMovementsSpan.textContent = 0;
+            renderMovements();
+            showToast('🗑️ Histórico limpo!');
+        }
+
+        // --- TABS ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+                if (btn.dataset.tab === 'times') renderTeamStock();
+                if (btn.dataset.tab === 'movimentacoes') renderMovements();
+            });
+        });
+
+        // --- CART SIDEBAR ---
+        function openCart() {
+            cartSidebar.classList.add('open');
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // --- EVENTS ---
+        cartToggle.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        overlay.addEventListener('click', closeCart);
+        checkoutBtn.addEventListener('click', checkout);
+        applyTeamStockBtn.addEventListener('click', applyTeamStockChanges);
+        resetTeamStockBtn.addEventListener('click', resetTeamStock);
+        clearMovementsBtn.addEventListener('click', clearMovements);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderProducts();
+            });
+        });
+
+        function performSearch() {
+            searchTerm = searchInput.value.trim();
+            renderProducts();
+        }
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') performSearch();
+            if (searchInput.value.trim() === '') { searchTerm = ''; renderProducts(); }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cartSidebar.classList.contains('open')) closeCart();
+        });
+
+        // --- INIT ---
+        renderProducts();
+        updateCartUI();
+        renderTeamStock();
+        renderMovements();
+        totalMovementsSpan.textContent = 0;
+    </script>
+
+</body>
+
+</html>
